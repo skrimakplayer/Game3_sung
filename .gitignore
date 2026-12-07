@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+
+# Кэш и логи сборки/запуска
+*.log
+*.log.txt
+*_log.txt
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OC
+.DS_Store
+Thumbs.db
+
+# Инструменты, которые качались для сборки (локально)
+tools/

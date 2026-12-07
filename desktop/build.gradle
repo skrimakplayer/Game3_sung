@@ -1,0 +1,27 @@
+apply plugin: 'application'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+// Исходники лежат в src/com/... (layout из libGDX), а не src/main/java.
+sourceSets.main.java.srcDirs = ['src']
+
+mainClassName = 'com.doaid.spacecleaner.desktop.DesktopLauncher'
+
+project.ext.assetsDir = new File('../assets')
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    implementation "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
+    // FreeType natives для кириллического HUD-шрифта.
+    implementation "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+}
+
+// Ресурсы (шрифт, аудио) кладём в classpath, чтобы ассеты были доступны в ядре.
+sourceSets.main.resources.srcDirs += [project.ext.assetsDir]
+
+run {
+    workingDir = project.ext.assetsDir
+}

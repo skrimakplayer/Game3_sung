@@ -1,0 +1,15 @@
+apply plugin: 'java-library'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+// Исходники лежат в src/com/... (layout из libGDX), а не src/main/java.
+sourceSets.main.java.srcDirs = ['src']
+
+dependencies {
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    // Box2D — физика для Спринта 3 «Работаем с Box2D».
+    api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+    // FreeType для кириллического HUD-шрифта (arial.ttf из assets/fonts).
+    api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+}

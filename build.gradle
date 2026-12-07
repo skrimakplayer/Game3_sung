@@ -1,0 +1,16 @@
+// Корневой build-файл. Общие настройки и версии для всех модулей.
+allprojects {
+    ext {
+        appName = 'space-cleaner'
+        gdxVersion = '1.12.1'
+        androidMinSdkVersion = 24
+        androidTargetSdkVersion = 34
+        androidCompileSdkVersion = 34
+    }
+
+    repositories {
+        mavenCentral()
+        google()
+        maven { url 'https://jitpack.io' }
+    }
+}

@@ -1,0 +1,5 @@
+rootProject.name = 'space-cleaner'
+
+// Десктоп и ядро собираются сразу. Модуль android добавляется отдельно,
+// когда установлен Android SDK (см. README).
+include 'core', 'desktop'
